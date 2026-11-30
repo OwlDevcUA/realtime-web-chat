@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useParams, useRouter } from 'next/navigation';
-import './Username.scss';
+import './Auth.scss'
 import { useAppDispatch } from '@/hooks/hooks';
 import { setUser } from '@/features/user/user';
 import { activation } from '@/services/authApi';
@@ -42,12 +42,12 @@ export const ActivationPage: React.FC = () => {
   };
 
   return (
-    <div className="usernameForm">
-      <p className="usernameForm__label">Click the button to activate your account.</p>
-      {error && <p className="usernameForm__error">{error}</p>}
+    <div className="authForm">
+      <p className="authForm__label">Click the button to activate your account.</p>
+      {error && <p className="authForm__error">{error}</p>}
       <button
         type="button"
-        className="usernameForm__btn"
+        className="authForm__btn"
         onClick={handleActivate}
         disabled={isLoading || !activationToken}
       >

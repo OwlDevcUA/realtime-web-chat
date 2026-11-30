@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from "@/hooks/hooks";
 import { redirect, useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import './SettingsPage.scss';
+import './ChangeMenu.scss';
 import { changeName } from "@/services/profileApi";
 import Link from "next/link";
 import { setUser } from "@/features/user/user";
@@ -53,10 +54,14 @@ export const SettingsPage: React.FC = () => {
 
   return (
     <div className="settings">
-      <a className="settings__backBtn" onClick={() => router.back()}>Back</a>
+      <div className="settings__extBtns">
+        <a className="settings__extBtn" onClick={() => router.back()}>Back</a>
+        <a onClick={handleLogout} className="settings__extBtn">Logout</a>
+      </div>
       <div className="settings__profileCard">
       {active ? (
-        <form className="changeMenu" onSubmit={handleSubmit}>
+          <div className="changeMenu">
+            <form className="changeMenu__form" onSubmit={handleSubmit}>
 
           <a onClick={() => setActive(false)} className="changeMenu__cancle">Cancle</a>
 
@@ -70,8 +75,9 @@ export const SettingsPage: React.FC = () => {
           required
         />
 
-        <button type="submit" className="changeMenu_submit">Submit</button>
+        <button type="submit" className="changeMenu__submit">Submit</button>
       </form>
+        </div>
         ) : (
             <div className="settings__profileField">
               <h3
@@ -106,8 +112,6 @@ export const SettingsPage: React.FC = () => {
           </div>
         </div>
       </div>
-
-      <button onClick={handleLogout} className="settings__logoutBtn">Logout</button>
     </div>
   )
 }

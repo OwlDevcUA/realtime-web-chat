@@ -31,10 +31,21 @@ async function register(req, res, next) {
     password: validatePassword(password),
   };
 
-  if (errors.email || errors.password || errors.name) {
-    throw ApiError.BadRequest('Validation error', errors);
+  if (errors.email) {
+    throw ApiError.BadRequest('Incorrect email', errors);
   }
 
+  if (errors.password) {
+    throw ApiError.BadRequest('Password sould be at least 6 characters long', errors);
+  }
+
+ if (await userService.getByEmail(email)) {
+    throw ApiError.BadRequest('Email is already taken', { email: 'Email is taken' });
+  }
+
+  if (await User.findOne({ where: { username } })) {
+    throw ApiError.BadRequest('Name is already taken', { name: 'Name is taken' });
+  }
   await userService.register({ username, email, password });
 
   res.send({ message: 'OK' });

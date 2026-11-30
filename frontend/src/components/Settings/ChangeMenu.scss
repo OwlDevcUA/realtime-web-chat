@@ -1,8 +1,81 @@
 .changeMenu {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  height: 100vh;
   align-items: center;
-  margin: 20px;
+  padding-inline: 30px;
+  margin-top: 30px;
+  min-height: 100vh;
+  width: 100%;
+  height: 100%;
+  font-size: 700;
+
+  &__backBtn {
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__backBtn {
+    margin-right: auto;
+  }
+
+  &__input {
+    padding: 0 16px;
+    height: 30px;
+    background-color: #ffffff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #1f2937;
+    outline: none;
+    transition: all 0.2s ease;
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+
+    &:focus {
+      border-color: #5542f6;
+      box-shadow: 0 0 0 3px rgba(85, 66, 246, 0.1);
+    }
+  }
+
+  &__submit {
+    height: 48px;
+    padding: 0 24px;
+    background-color: #5542f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: #4232d6;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  &__cancle {
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
 }

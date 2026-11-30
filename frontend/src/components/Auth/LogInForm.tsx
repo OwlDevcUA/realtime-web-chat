@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import './Username.scss';
+import './Auth.scss'
 import { useAppDispatch } from '@/hooks/hooks';
 import { setUser } from '@/features/user/user';
 import { login } from '@/services/authApi';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import axios from 'axios';
 
 
 export const LoginForm: React.FC = () => {
@@ -30,25 +31,35 @@ export const LoginForm: React.FC = () => {
       dispatch(setUser(user));
       router.push('/')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
+      if (axios.isAxiosError(err)) {
+
+      const serverMessage = err.response?.data?.message;
+      
+      setError(serverMessage || 'Login failed');
+      
+    } else if (err instanceof Error) {
+      setError(err.message);
+    } else {
+      setError('Login failed');
+    }
       setIsLoading(false);
     }
   };
 
   return (
-    <form className="usernameForm" onSubmit={handleSubmit}>
-      <p className="usernameForm__label">Email:</p>
+    <form className="authForm" onSubmit={handleSubmit}>
+      <p className="authForm__label">Email:</p>
       <input
-        className="usernameForm__input"
+        className="authForm__input"
         name="email"
         type="email"
         value={values.email}
         onChange={handleChange}
         required
       />
-      <p className="usernameForm__label">Password:</p>
+      <p className="authForm__label">Password:</p>
       <input
-        className="usernameForm__input"
+        className="authForm__input"
         name="password"
         type="password"
         autoComplete="current-password"
@@ -56,11 +67,11 @@ export const LoginForm: React.FC = () => {
         onChange={handleChange}
         required
       />
-      {error && <p className="usernameForm__error">{error}</p>}
-      <button type="submit" className="usernameForm__btn" disabled={isLoading}>
+      {error && <p className="authForm__error">{error}</p>}
+      <button type="submit" className="authForm__btn" disabled={isLoading}>
         {isLoading ? 'Loading...' : 'Sign in'}
       </button>
-      <Link href={'/register'} type="button" className="usernameForm__link">
+      <Link href={'/register'} type="button" className="authForm__link">
         No account yet? Sign up
       </Link>
     </form>

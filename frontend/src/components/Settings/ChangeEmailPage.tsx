@@ -77,7 +77,7 @@ export const ChangeEmailPage: React.FC = () => {
           required
         />
 
-        <button type="submit" className="changeMenu_submit">Submit</button>
+        <button type="submit" className="changeMenu__submit">Submit</button>
       </form>
       )}
     </div>

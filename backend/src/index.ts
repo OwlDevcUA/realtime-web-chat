@@ -15,6 +15,7 @@ import cookieParser from 'cookie-parser';
 import { profileRouter } from './routers/profileRouter.js';
 import { authRouter } from './routers/authRouter.js';
 import { authMiddleware } from './midlwares/authMidleware.js';
+import { errorMiddleware } from './midlwares/errorMiddlware.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -34,6 +35,8 @@ app.use(authMiddleware);
 app.use(messageRouter);
 app.use(roomRouter);
 app.use(profileRouter);
+
+app.use(errorMiddleware);
 
 const startApp = async () => {
   try {

@@ -53,9 +53,11 @@ export const ChangePasswordPage: React.FC = () => {
 
   
   return (
-    <form className="changeMenu" onSubmit={handleSubmit}>
+    <div className="changeMenu">
+      
+      <a className="changeMenu__backBtn" onClick={() => router.back()}>Back to settings</a>
 
-          <a className="settings__backBtn" onClick={() => router.back()}>Back to settings</a>
+      <form className="changeMenu__form" onSubmit={handleSubmit}>
 
           Old Password:
         <input 
@@ -88,7 +90,8 @@ export const ChangePasswordPage: React.FC = () => {
           required
         />
 
-        <button type="submit" className="changeMenu_submit">Submit</button>
+        <button type="submit" className="changeMenu__submit">Submit</button>
       </form>
+    </div>
   )
 }

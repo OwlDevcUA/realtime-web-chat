@@ -117,3 +117,43 @@
     }
   }
 }
+
+.createRoom {
+  display: flex;
+  position: absolute;
+  z-index: 9999;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 30px;
+  background: #ffffff;
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  &__btn {
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s active;
+
+    &:hover:not(:disabled) {
+      background-color: #0056b3;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    &:disabled {
+      background-color: #a0c7ff;
+      cursor: not-allowed;
+    }
+  }
+}

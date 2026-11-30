@@ -14,6 +14,10 @@ async function nameChange(req, res, next) {
     throw ApiError.BadRequest('User does not exist', {});
   }
 
+  if (await User.findOne({ where: { username: newName } })) {
+    throw ApiError.BadRequest('Name is already taken', { name: 'Name is taken' });
+  }
+
   const updaterUser = await userService.nameChange(user, newName);
 
   res.status(200).json(userService.normalize(updaterUser));
