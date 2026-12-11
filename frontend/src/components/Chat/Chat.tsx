@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { RoomList } from "../Rooms/RoomList";
 import { MessageList } from "../MessageList";
 import { MessageForm } from "../MessageForm";
@@ -21,8 +21,28 @@ export const Chat = () => {
   const roomId = params?.roomId as string | undefined;
 
   const [roomCreateIsOpen, setRoomCreateIsOpen] = useState(false)
+  const [windowSize, setWindowSize] = useState(window.innerWidth);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const { messages, saveData } = useMessages(roomId, user !== null);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowSize(window.innerWidth);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [])
+
+  useEffect(() => {
+    if (windowSize < 639) {
+      setIsMobile(true)
+    } else {
+      setIsMobile(false);
+    }
+  })
 
   return (
     <div className="chat">
@@ -33,17 +53,21 @@ export const Chat = () => {
         />
       )}
 
-      <RoomList
-        onOpen={setRoomCreateIsOpen}
-      />
 
-      <div className="chat__main">
-        <MessageList messages={messages} />
+  {(!isMobile || isMobileMenuOpen) && (
+  <RoomList onOpen={setRoomCreateIsOpen} onClick={setIsMobileMenuOpen}/>
+  )}
+
+
+      {(!isMobile || !isMobileMenuOpen) && (
+        <div className="chat__main">
+          <MessageList messages={messages} onClick={setIsMobileMenuOpen} />
         <MessageForm
           roomId={roomId}
           onSet={saveData}
         />
       </div>
+  )}
     </div>
   )
 }

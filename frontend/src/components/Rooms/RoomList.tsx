@@ -11,9 +11,10 @@ import settingIcon from "../../assets/icons/setting.png";
 
 type Props = {
   onOpen: (isOpen: boolean) => void;
+  onClick: (isOpen: boolean) => void;
 }
 
-export const RoomList: React.FC<Props> = ({ onOpen }) => {
+export const RoomList: React.FC<Props> = ({ onOpen, onClick }) => {
   const { rooms } = useAppSelector(state => state.rooms);
   
   const dispatch = useAppDispatch()
@@ -24,7 +25,7 @@ export const RoomList: React.FC<Props> = ({ onOpen }) => {
   return (
     <ul className="roomList">
       <div className="roomList__banner">
-        <Link href={`/`} className="roomList__bannerGlobalBtn">Chat</Link>
+        <Link href={`/`} className="roomList__bannerGlobalBtn" onClick={() => onClick(false)}>Chat</Link>
       <Link href={`/settings`} className="roomList__bannerSettingsBtn">
         <Image className="roomList__settingImg" src={settingIcon} alt="" />
       </Link>

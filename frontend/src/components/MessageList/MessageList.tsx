@@ -5,16 +5,26 @@ import type { Message } from "@/types/Message";
 import classNames from "classnames";
 import './MessageList.scss';
 import { useAppSelector } from "@/hooks/hooks";
+import Image from "next/image";
+import menu from "../../assets/icons/menu.png"
 
 type Props = {
   messages: Message[];
+  onClick: (isMobile: boolean) => void;
 }
 
-export const MessageList: React.FC<Props> = ({ messages }) => {
+export const MessageList: React.FC<Props> = ({ messages, onClick }) => {
   const { user } = useAppSelector((state) => state.user);
   
   return (
     <div className="messageList">
+      <button
+          type="button"
+          onClick={() => onClick(true)}
+          className="messageList__menuBtn"
+        >
+          <Image className="messageList__menuImg" src={menu} alt="" />
+        </button>
       <ul className="messageList__list">
         {messages.map(message => (
           <li className={classNames('messageList__message', {
