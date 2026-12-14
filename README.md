@@ -150,15 +150,26 @@ For real delivery, fill in the `SMTP_*` variables and set `SKIP_EMAIL=false`. Wi
 backend/
   src/
     controllers/   request handlers
-    exeptions/     ApiError
-    midlwares/     auth, error handling
+    exceptions/    ApiError
+    middlewares/   auth, error handling
     modules/       Sequelize models and associations
     routers/       route definitions
     services/      business logic (users, tokens, rooms, messages, email)
     types/
     utils/         database connection
     index.ts       Express app and WebSocket server
-frontend/          Next.js app
+frontend/
+  src/
+    app/          Next.js App Router (pages, layouts, routes)
+    assets/       static media and styles
+    components/   reusable UI components
+    features/     domain modules (auth, chat/rooms, etc.)
+    hooks/        custom React hooks
+    lib/          API / WebSocket clients and helpers
+    providers/    context / store / query providers
+    services/     HTTP / API request wrappers
+    store/        Redux Toolkit state management
+    types/        TypeScript types and interfaces
 ```
 
 ## Known limitations
