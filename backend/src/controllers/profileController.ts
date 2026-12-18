@@ -1,10 +1,9 @@
-
-import { ApiError } from 'src/exeptions/ApiError.js';
 import { emailService } from '../services/emailService.js';
 import { userService } from '../services/userService.js';
 import bcrypt from 'bcrypt';
 import { jwtService } from 'src/services/jwtService.js';
 import { User } from 'src/modules/User.js';
+import { ApiError } from 'src/exceptions/ApiError.js';
 
 async function nameChange(req, res, next) {
   const { newName } = req.body;

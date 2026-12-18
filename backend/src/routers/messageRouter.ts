@@ -1,7 +1,7 @@
 import express from 'express';
 import { messageController } from '../controllers/messageController.js';
-import { authMiddleware } from 'src/midlwares/authMidleware.js';
-import { catchError } from 'src/midlwares/catchError.js';
+import { authMiddleware } from 'src/middlewares/authMidleware.js';
+import { catchError } from 'src/middlewares/catchError.js';
 
 export const messageRouter = express.Router();
 

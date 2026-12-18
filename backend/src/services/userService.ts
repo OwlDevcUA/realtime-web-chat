@@ -1,10 +1,8 @@
-import { ApiError } from 'src/exeptions/ApiError.js';
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcrypt';
 import { emailService } from './emailService.js';
 import { User } from 'src/modules/User.js';
-import { Message } from 'src/modules/Message.js';
-import { where } from 'sequelize';
+import { ApiError } from 'src/exceptions/ApiError.js';
 
 function getByEmail(email) {
   return User.findOne({

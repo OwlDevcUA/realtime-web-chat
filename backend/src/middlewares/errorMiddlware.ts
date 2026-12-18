@@ -1,4 +1,5 @@
-import { ApiError } from "src/exeptions/ApiError";
+import { ApiError } from "src/exceptions/ApiError";
+
 
 
 export function errorMiddleware(error, req, res, next) {

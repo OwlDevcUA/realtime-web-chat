@@ -1,7 +1,7 @@
 import express from 'express';
 import { roomController } from '../controllers/roomController.js';
-import { authMiddleware } from 'src/midlwares/authMidleware.js';
-import { catchError } from 'src/midlwares/catchError.js';
+import { authMiddleware } from 'src/middlewares/authMidleware.js';
+import { catchError } from 'src/middlewares/catchError.js';
 
 export const roomRouter = express.Router();
 

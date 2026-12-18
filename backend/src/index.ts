@@ -14,8 +14,8 @@ import { CustomWebSocket } from './types/CustomWebSocket.js';
 import cookieParser from 'cookie-parser';
 import { profileRouter } from './routers/profileRouter.js';
 import { authRouter } from './routers/authRouter.js';
-import { authMiddleware } from './midlwares/authMidleware.js';
-import { errorMiddleware } from './midlwares/errorMiddlware.js';
+import { authMiddleware } from './middlewares/authMidleware.js';
+import { errorMiddleware } from './middlewares/errorMiddlware.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;

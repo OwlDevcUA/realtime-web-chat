@@ -1,7 +1,7 @@
 import express from 'express';
 import { profileController } from '../controllers/profileController.js';
-import { catchError } from 'src/midlwares/catchError.js';
-import { authMiddleware } from 'src/midlwares/authMidleware.js';
+import { catchError } from 'src/middlewares/catchError.js';
+import { authMiddleware } from 'src/middlewares/authMidleware.js';
 
 export const profileRouter = express.Router();
 

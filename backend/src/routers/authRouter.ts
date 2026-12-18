@@ -1,6 +1,6 @@
 import express from 'express';
 import { authController } from 'src/controllers/authController';
-import { catchError } from 'src/midlwares/catchError';
+import { catchError } from 'src/middlewares/catchError';
 
 export const authRouter = express.Router();
 

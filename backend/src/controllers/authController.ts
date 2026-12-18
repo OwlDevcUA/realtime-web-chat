@@ -1,10 +1,11 @@
-import { ApiError } from "src/exeptions/ApiError";
+
 import { User } from "src/modules/User";
 import { emailService } from "src/services/emailService";
 import { userService } from "src/services/userService";
 import bcrypt from 'bcrypt';
 import { jwtService } from "src/services/jwtService";
 import { tokenService } from "src/services/tokenService";
+import { ApiError } from "src/exceptions/ApiError";
 
 function validatePassword(value) {
   if (!value) {
